@@ -1,13 +1,13 @@
-package com.example.fundloadconsumer;
+package com.example.fundloadproducer;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class FundloadconsumerApplication {
+public class FundLoadProducerApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(FundloadconsumerApplication.class, args);
+        SpringApplication.run(FundLoadProducerApplication.class, args);
     }
 
 }

@@ -1,9 +1,10 @@
 package com.example.fundloadmodel;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
 import java.time.ZonedDateTime;
 
 @Data
@@ -22,9 +23,5 @@ public class FundLoadRequest {
 
     @JsonProperty("time")
     private ZonedDateTime dateTime;
-
-    public BigDecimal getAmount() {
-        return new BigDecimal(loadAmount.replace("$", ""));
-    }
 
 }

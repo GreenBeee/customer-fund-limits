@@ -11,20 +11,20 @@ import org.apache.kafka.streams.StreamsBuilder;
 import org.apache.kafka.streams.kstream.Consumed;
 import org.apache.kafka.streams.kstream.KStream;
 import org.apache.kafka.streams.kstream.Produced;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.kafka.support.serializer.JsonSerde;
-import org.springframework.stereotype.Component;
 
 @Slf4j
-@Component
+@Configuration
 @RequiredArgsConstructor
 public class FundLoadProcessor {
 
     private final FundLoadService fundLoadService;
     private final KafkaTopicProperties kafkaTopicProperties;
 
-    @Autowired
-    public void buildPipeline(StreamsBuilder builder) {
+    @Bean
+    public KStream<String, FundLoadResponse> fundLoadStream(StreamsBuilder builder) {
         KStream<String, FundLoadRequest> input = builder.stream(
                 kafkaTopicProperties.getRequestTopic(),
                 Consumed.with(Serdes.String(), new JsonSerde<>(FundLoadRequest.class))
@@ -40,5 +40,6 @@ public class FundLoadProcessor {
                 kafkaTopicProperties.getResponseTopic(),
                 Produced.with(Serdes.String(), new JsonSerde<>(FundLoadResponse.class))
         );
+        return processed;
     }
 }

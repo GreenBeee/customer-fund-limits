@@ -62,14 +62,14 @@ public class FundLoadService {
                 fundLoadRequest.getCustomerId(),
                 fundLoadRequest.getLoadAmount());
         try {
-            Optional<LoadTransactionEntity> existing = repository.findByIdAndCustomerId(fundLoadRequest.getId(), fundLoadRequest.getCustomerId());
+            var existing = repository.findByIdAndCustomerId(fundLoadRequest.getId(), fundLoadRequest.getCustomerId());
             if (existing.isPresent()) {
                 log.warn("Duplicate transaction detected - ID: {}, Customer: {}",
                         fundLoadRequest.getId(), fundLoadRequest.getCustomerId());
                 return Optional.empty();
             }
 
-            BigDecimal amount = parseAmount(fundLoadRequest.getLoadAmount());
+            var amount = parseAmount(fundLoadRequest.getLoadAmount());
 
             var dayStart = startOfDay(fundLoadRequest.getDateTime());
             var dayEnd = startOfNextDay(fundLoadRequest.getDateTime());
@@ -77,10 +77,13 @@ public class FundLoadService {
             var weekStart = startOfWeek(fundLoadRequest.getDateTime());
             var weekEnd = startOfNextWeek(fundLoadRequest.getDateTime());
 
+            //total amount funded by a customer in 1 day
             var dayTotal = repository.sumAcceptedAmountByCustomerAndTimeBetween(
                     fundLoadRequest.getCustomerId(), dayStart, dayEnd);
+            //total amount funded by a customer in 1 week
             var weekTotal = repository.sumAcceptedAmountByCustomerAndTimeBetween(
                     fundLoadRequest.getCustomerId(), weekStart, weekEnd);
+            //total accepted transactions by a customer in 1 day
             long dayCount = repository.countAcceptedByCustomerAndTimeBetween(
                     fundLoadRequest.getCustomerId(), dayStart, dayEnd);
 
@@ -93,6 +96,7 @@ public class FundLoadService {
             boolean accepted = true;
             String rejectionReason = null;
 
+            //filling up rejection reason for logging
             if (dayTotal.add(amount).compareTo(DAILY_LIMIT) > 0) {
                 accepted = false;
                 rejectionReason = String.format("Daily limit exceeded: %s + %s > %s",
@@ -119,6 +123,7 @@ public class FundLoadService {
                         amount);
             }
 
+            //saving transaction record
             var rec = new LoadTransactionEntity(
                     fundLoadRequest.getId(),
                     fundLoadRequest.getCustomerId(),

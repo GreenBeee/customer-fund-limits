@@ -21,6 +21,12 @@ public class FundLoadProcessorService {
     private final FundLoadProducer producer;
     private final ObjectMapper objectMapper;
 
+    /**
+     * Read and validate a file input stream and send each line as a FundLoadRequest to the Kafka topic.
+     * @param inputStream file input stream
+     * @return statistics about the file processing
+     * @throws IOException
+     */
     public FileProcessingResult processFile(InputStream inputStream) throws IOException {
         int totalLines = 0;
         int successCount = 0;

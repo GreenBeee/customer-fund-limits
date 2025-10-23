@@ -6,10 +6,10 @@ import org.springframework.kafka.annotation.EnableKafkaStreams;
 
 @SpringBootApplication
 @EnableKafkaStreams
-public class FundloadprocessorApplication {
+public class FundLoadProcessorApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(FundloadprocessorApplication.class, args);
+        SpringApplication.run(FundLoadProcessorApplication.class, args);
     }
 
 }

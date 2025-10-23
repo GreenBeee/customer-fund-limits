@@ -20,6 +20,10 @@ public class FundLoadProducer {
     @Value("${fund-load.kafka.request-topic}")
     private String requestTopic;
 
+    /**
+     * Send a FundLoadRequest to the Kafka topic and log the result.
+     * @param request
+     */
     public void sendRequest(FundLoadRequest request) {
         try {
             CompletableFuture<SendResult<String, FundLoadRequest>> future =
