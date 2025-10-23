@@ -21,7 +21,7 @@ import java.time.ZonedDateTime;
 @AllArgsConstructor
 public class LoadTransactionEntity {
     @Id
-    private String id; // same as event id; used for duplicate detection
+    private String id;
 
     @Column(name = "customer_id", nullable = false)
     private String customerId;

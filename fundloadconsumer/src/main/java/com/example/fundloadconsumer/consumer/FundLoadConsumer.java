@@ -36,7 +36,6 @@ public class FundLoadConsumer {
         try {
             Path outputPath = Paths.get(outputFilePath);
 
-            // Create parent directories if they don't exist
             if (outputPath.getParent() != null) {
                 Files.createDirectories(outputPath.getParent());
             }

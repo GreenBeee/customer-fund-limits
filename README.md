@@ -86,7 +86,7 @@ docker-compose up
 ### 2. Upload a File
 
 ```bash
-curl -X POST [http://localhost:8081/v1/fundupload](http://localhost:8081/v1/fundupload) -F "file=@input.txt"
+curl -X POST http://localhost:8081/v1/fundupload -F "file=@input.txt"
 ```
 **Sample [input.txt](fundloadproducer/src/main/resources/input.txt)**
 
